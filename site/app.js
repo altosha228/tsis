@@ -24,7 +24,9 @@ function detectLang() {
 }
 
 function applyLang(lang) {
-  const dict = (window.I18N && window.I18N[lang]) || window.I18N[DEFAULT_LANG];
+  if (!window.I18N) return;
+  const targetLang = SUPPORTED_LANGS.includes(lang) ? lang : DEFAULT_LANG;
+  const dict = window.I18N[targetLang] || window.I18N[DEFAULT_LANG];
   if (!dict) return;
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -37,14 +39,14 @@ function applyLang(lang) {
     if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
   });
 
-  document.documentElement.setAttribute("lang", lang);
+  document.documentElement.setAttribute("lang", targetLang);
   document.title = dict["page.title"];
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+    btn.setAttribute("aria-pressed", btn.dataset.lang === targetLang ? "true" : "false");
   });
 
-  storeValue(STORAGE_LANG, lang);
+  storeValue(STORAGE_LANG, targetLang);
 }
 
 /* ---------- Theme ---------- */
@@ -62,13 +64,15 @@ function setupCopyButton() {
 
   const restore = () => {
     const label = btn.querySelector("[data-i18n]");
-    if (label) label.textContent = window.I18N[document.documentElement.lang]["contact.copy"];
+    const lang = document.documentElement.lang || DEFAULT_LANG;
+    const dict = (window.I18N && window.I18N[lang]) || (window.I18N && window.I18N[DEFAULT_LANG]);
+    if (label && dict) label.textContent = dict["contact.copy"];
   };
 
   btn.addEventListener("click", async () => {
     const text = btn.dataset.clipboard || "";
     const lang = document.documentElement.lang || DEFAULT_LANG;
-    const dict = window.I18N[lang] || window.I18N[DEFAULT_LANG];
+    const dict = (window.I18N && window.I18N[lang]) || (window.I18N && window.I18N[DEFAULT_LANG]);
     try {
       await navigator.clipboard.writeText(text);
     } catch (e) {
@@ -83,7 +87,7 @@ function setupCopyButton() {
       document.body.removeChild(area);
     }
     const label = btn.querySelector("[data-i18n]");
-    if (label) label.textContent = dict["contact.copied"];
+    if (label && dict) label.textContent = dict["contact.copied"];
     setTimeout(restore, 1600);
   });
 }
