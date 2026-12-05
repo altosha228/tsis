@@ -15,9 +15,6 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css">
-  <meta property="og:image" content="https://bolt.new/static/og_default.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
 </head>
 <body>
   <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
@@ -31,7 +28,7 @@
         </svg>
         <span class="brand-name">Alturir</span>
       </a>
-      <nav class="site-nav" aria-label="Sections">
+      <nav class="site-nav" data-i18n-aria="a11y.sections" aria-label="Sections">
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#education" data-i18n="nav.education">Education</a>
         <a href="#coursework" data-i18n="nav.coursework">Coursework</a>
@@ -40,7 +37,7 @@
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="header-controls">
-        <div class="lang-switch" role="group" aria-label="Language">
+        <div class="lang-switch" role="group" data-i18n-aria="a11y.lang" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="kk" data-i18n="lang.kk" aria-pressed="false">ҚАЗ</button>
           <button type="button" class="lang-btn" data-lang="ru" data-i18n="lang.ru" aria-pressed="false">РУС</button>
           <button type="button" class="lang-btn" data-lang="en" data-i18n="lang.en" aria-pressed="true">ENG</button>
@@ -79,7 +76,7 @@
 
     <!-- Education -->
     <section id="education" aria-labelledby="edu-title">
-      <h2 class="section-title" data-i18n="edu.title">Education</h2>
+      <h2 id="edu-title" class="section-title" data-i18n="edu.title">Education</h2>
       <ol class="timeline">
         <li class="timeline-item">
           <span class="timeline-dot" aria-hidden="true"></span>
@@ -102,7 +99,7 @@
 
     <!-- Coursework -->
     <section id="coursework" aria-labelledby="cw-title">
-      <h2 class="section-title" data-i18n="cw.title">Completed Subjects</h2>
+      <h2 id="cw-title" class="section-title" data-i18n="cw.title">Completed Subjects</h2>
       <div class="course-grid">
         <article class="course-card">
           <h3 data-i18n="cw.circuits.title">Electrical Circuit Analysis</h3>
@@ -125,12 +122,12 @@
 
     <!-- Projects -->
     <section id="projects" aria-labelledby="proj-title">
-      <h2 class="section-title" data-i18n="proj.title">Engineering Projects</h2>
+      <h2 id="proj-title" class="section-title" data-i18n="proj.title">Engineering Projects</h2>
       <div class="project-list">
         <article class="project-card">
           <h3 data-i18n="proj.lifepo4.title">12V LiFePO4 Backup Power System</h3>
           <p data-i18n="proj.lifepo4.desc">Designed and assembled a 4S LiFePO4 battery pack with BMS protection, heavy-gauge copper wiring, fusing, and pure-sine inverter integration for uninterrupted workstation power.</p>
-          <ul class="tags" aria-label="Technologies">
+          <ul class="tags" data-i18n-aria="a11y.tags" aria-label="Technologies">
             <li class="tag" data-i18n="proj.lifepo4.tag1">4S battery pack</li>
             <li class="tag" data-i18n="proj.lifepo4.tag2">BMS protection</li>
             <li class="tag" data-i18n="proj.lifepo4.tag3">Pure-sine inverter</li>
@@ -139,7 +136,7 @@
         <article class="project-card">
           <h3 data-i18n="proj.hv.title">Custom High-Voltage Transformer &amp; Pulse Generator Study</h3>
           <p data-i18n="proj.hv.desc">Wound multi-layer secondary coils with Mylar insulation to study step-up transformer physics, dielectric isolation, and pulse generation on a test bench (educational hardware study).</p>
-          <ul class="tags" aria-label="Technologies">
+          <ul class="tags" data-i18n-aria="a11y.tags" aria-label="Technologies">
             <li class="tag" data-i18n="proj.hv.tag1">Coil winding</li>
             <li class="tag" data-i18n="proj.hv.tag2">Dielectric isolation</li>
             <li class="tag" data-i18n="proj.hv.tag3">Bench measurement</li>
@@ -148,7 +145,7 @@
         <article class="project-card">
           <h3 data-i18n="proj.smps.title">Consumer Electronics &amp; SMPS Diagnostics</h3>
           <p data-i18n="proj.smps.desc">Fault-tracing, schematic reverse-engineering, and component-level repair of switch-mode power supplies, laptop charging circuits, and audio peripherals.</p>
-          <ul class="tags" aria-label="Technologies">
+          <ul class="tags" data-i18n-aria="a11y.tags" aria-label="Technologies">
             <li class="tag" data-i18n="proj.smps.tag1">Fault tracing</li>
             <li class="tag" data-i18n="proj.smps.tag2">Schematic analysis</li>
             <li class="tag" data-i18n="proj.smps.tag3">Component-level repair</li>
@@ -182,7 +179,7 @@
 
     <!-- Contact -->
     <section id="contact" aria-labelledby="contact-title">
-      <h2 class="section-title" data-i18n="contact.title">Contact</h2>
+      <h2 id="contact-title" class="section-title" data-i18n="contact.title">Contact</h2>
       <p class="contact-intro" data-i18n="contact.intro">The fastest way to reach me is Telegram. Concise, specific messages get the quickest reply.</p>
       <div class="contact-card">
         <div class="contact-row">
