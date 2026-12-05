@@ -1,0 +1,13 @@
+@startuml
+package "Browser" {
+  [index.html] --> [styles.css]
+  [index.html] --> [app.js]
+  [app.js] --> [i18n.js]
+  [app.js] --> [localStorage]
+}
+cloud "InfinityFree (HTTPS)" {
+  folder "htdocs/" {
+    [Static Site Bundle] --> [index.html]
+  }
+}
+@enduml

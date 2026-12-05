@@ -1,0 +1,15 @@
+@startuml
+actor Visitor
+participant "Header UI" as UI
+participant "app.js" as JS
+participant "i18n.js" as Dict
+database "localStorage" as LS
+
+Visitor -> UI : Clicks ҚАЗ / РУС / ENG
+UI -> JS : setLanguage(lang)
+JS -> Dict : fetchStrings(lang)
+Dict --> JS : localized map
+JS -> UI : update [data-i18n] & <html lang>
+JS -> LS : setItem("lang", lang)
+JS --> Visitor : renders translated page
+@enduml
