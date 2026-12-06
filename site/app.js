@@ -28,6 +28,10 @@ function applyLang(lang) {
   const targetLang = SUPPORTED_LANGS.includes(lang) ? lang : DEFAULT_LANG;
   const dict = window.I18N[targetLang] || window.I18N[DEFAULT_LANG];
   if (!dict) return;
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+  const key = el.getAttribute("data-i18n-alt");
+  if (dict[key]) el.setAttribute("alt", dict[key]);
+});
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
@@ -112,3 +116,21 @@ function setupCopyButton() {
   applyLang(detectLang());
   setupCopyButton();
 })();
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxCap = document.getElementById("lightbox-cap");
+if (lightbox && lightboxImg && lightboxCap) {
+  document.querySelectorAll(".gallery-item").forEach((item) => {
+    item.addEventListener("click", () => {
+      const img = item.querySelector("img");
+      const cap = item.querySelector("figcaption");
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCap.textContent = cap ? cap.textContent : "";
+      lightbox.showModal();
+    });
+  });
+  document.getElementById("lightbox-close")?.addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
+}
